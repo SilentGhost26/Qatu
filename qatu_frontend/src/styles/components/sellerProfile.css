@@ -1,0 +1,177 @@
+.seller-profile {
+    color: var(--color-text);
+}
+
+.seller-profile__header {
+    margin-block-end: var(--space-8);
+}
+
+.seller-profile__header h1,
+.seller-profile__header p {
+    margin-block: 0 var(--space-2);
+}
+
+.seller-profile__button,
+.seller-profile [data-action],
+.seller-profile [data-add-product] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 38px;
+    padding: 7px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    background: var(--color-background);
+    color: var(--color-text);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+}
+
+.seller-profile__button:hover,
+.seller-profile [data-action]:hover {
+    background: var(--color-surface-bold);
+}
+
+.seller-profile__button--primary {
+    border-color: var(--color-primary-hover);
+    background: var(--color-primary);
+}
+
+.seller-profile__button--danger {
+    border-color: #a6342b;
+    background: #a6342b;
+    color: white;
+}
+
+.seller-profile [data-add-product] {
+    margin-block-start: var(--space-2);
+}
+
+.seller-profile__card-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-block-start: var(--space-4);
+}
+
+.seller-profile__card-actions [data-action="delete"] {
+    border-color: #a6342b;
+    color: #8e2922;
+}
+
+.seller-profile__form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-block-start: var(--space-3);
+}
+
+.seller-profile__image-note {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+}
+
+.seller-profile__image-list {
+    margin: 0.75rem 0;
+    padding-left: 1.25rem;
+}
+
+.seller-profile__image-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.4rem;
+}
+
+.qatu-content [data-product-dialog],
+.qatu-content [data-delete-dialog] {
+    inline-size: min(720px, calc(100% - 32px));
+    max-block-size: min(90vh, 760px);
+    padding: clamp(20px, 4vw, 36px);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    background: var(--color-background);
+    color: var(--color-text);
+    box-shadow: 0 18px 60px rgb(41 41 41 / 22%);
+}
+
+.qatu-content [data-delete-dialog] {
+    inline-size: min(440px, calc(100% - 32px));
+}
+
+.qatu-content dialog::backdrop {
+    background: rgb(25 22 20 / 55%);
+    backdrop-filter: blur(2px);
+}
+
+.qatu-content [data-product-form] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+.qatu-content [data-product-form] h2,
+.qatu-content [data-product-form] [data-image-fields],
+.qatu-content [data-product-form] [data-image-note],
+.qatu-content [data-product-form] [data-form-error],
+.qatu-content [data-product-form] .seller-profile__form-actions {
+    grid-column: 1 / -1;
+}
+
+.qatu-content [data-product-form] h2 {
+    margin: 0;
+}
+
+.qatu-content [data-product-form] label {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-semibold);
+}
+
+.qatu-content [data-product-form] input,
+.qatu-content [data-product-form] select,
+.qatu-content [data-product-form] textarea {
+    inline-size: 100%;
+    min-block-size: var(--control-height);
+    padding: 8px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    background: var(--color-background);
+    color: var(--color-text);
+}
+
+.qatu-content [data-product-form] textarea {
+    min-block-size: 96px;
+    resize: vertical;
+}
+
+.qatu-content [data-image-fields] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+.qatu-content [data-image-fields][hidden] {
+    display: none;
+}
+
+.qatu-content [data-image-note][hidden] {
+    display: none;
+}
+
+.qatu-content [data-form-error] {
+    margin: 0;
+    color: #a6342b;
+}
+
+@media (max-width: 600px) {
+    .qatu-content [data-product-form],
+    .qatu-content [data-image-fields] {
+        grid-template-columns: 1fr;
+    }
+}

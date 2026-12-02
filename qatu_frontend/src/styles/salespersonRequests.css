@@ -1,0 +1,255 @@
+.qatu-salesperson-requests {
+    inline-size: min(100%, var(--content-max-width));
+    margin-inline: auto;
+    padding: var(--space-6) var(--page-padding) var(--space-12);
+}
+
+.qatu-salesperson-requests [hidden] {
+    display: none;
+}
+
+.qatu-salesperson-requests__back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-block-end: var(--space-5);
+    color: var(--color-link);
+    font-weight: var(--font-weight-semibold);
+}
+
+.qatu-salesperson-requests__header {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-6);
+    padding-block-end: var(--space-5);
+    border-block-end: var(--border-width) solid var(--color-border);
+}
+
+.qatu-salesperson-requests__header h1,
+.qatu-salesperson-requests__header p,
+.qatu-salesperson-requests__eyebrow {
+    margin: 0;
+}
+
+.qatu-salesperson-requests__header h1 {
+    font-size: var(--font-size-heading);
+}
+
+.qatu-salesperson-requests__header p:not(.qatu-salesperson-requests__eyebrow) {
+    margin-block-start: var(--space-1);
+    color: var(--color-text-muted);
+}
+
+.qatu-salesperson-requests__eyebrow {
+    color: var(--color-link);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.qatu-salesperson-requests__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--control-height);
+    padding: var(--control-padding-block) var(--control-padding-inline);
+    border: var(--border-width) solid var(--color-primary-hover);
+    border-radius: var(--radius-control);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+}
+
+.qatu-salesperson-requests__button--secondary {
+    background: var(--color-background);
+    color: var(--color-link);
+}
+
+.qatu-salesperson-requests__notice,
+.qatu-salesperson-requests__hint {
+    margin: var(--space-4) 0 0;
+    padding: var(--space-3) var(--space-4);
+    border: var(--border-width) solid var(--color-primary-hover);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+}
+
+.qatu-salesperson-requests__loading {
+    margin: var(--space-8) 0;
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+.qatu-salesperson-requests__table-wrap {
+    margin-block-start: var(--space-6);
+    overflow-x: auto;
+}
+
+.qatu-salesperson-requests__table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.qatu-salesperson-requests__table th,
+.qatu-salesperson-requests__table td {
+    padding: var(--space-3);
+    border-block-end: var(--border-width) solid var(--color-border);
+    overflow-wrap: anywhere;
+}
+
+.qatu-salesperson-requests__table th {
+    background: var(--color-surface);
+    font-size: var(--font-size-label);
+}
+
+.qatu-salesperson-requests__status {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-1) var(--space-2);
+    border-radius: 999px;
+    background: var(--color-surface-bold);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-bold);
+}
+
+.qatu-salesperson-requests__status--accepted {
+    background: #d9f2e3;
+}
+
+.qatu-salesperson-requests__status--rejected {
+    background: #f8d7d3;
+}
+
+.qatu-salesperson-requests__state {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-2);
+    padding: 64px 0;
+    text-align: center;
+}
+
+.qatu-salesperson-requests__state-icon {
+    inline-size: 64px;
+}
+
+.qatu-salesperson-requests__state h2,
+.qatu-salesperson-requests__state p {
+    margin: 0;
+}
+
+.qatu-salesperson-requests__state .qatu-salesperson-requests__button {
+    margin-block-start: var(--space-2);
+}
+
+.qatu-salesperson-modal {
+    inline-size: min(100% - var(--space-8), 560px);
+    max-block-size: calc(100dvh - var(--space-8));
+    padding: 0;
+    border: var(--border-width) solid var(--color-text);
+    border-radius: var(--radius-card);
+    background: var(--color-background);
+    color: var(--color-text);
+    overflow: auto;
+}
+
+.qatu-salesperson-modal::backdrop {
+    background: rgb(41 41 41 / 55%);
+}
+
+.qatu-salesperson-modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-2) var(--space-4);
+    border-block-end: var(--border-width) solid var(--color-border);
+}
+
+.qatu-salesperson-modal__header h2 {
+    margin: 0;
+    font-size: var(--font-size-body);
+}
+
+.qatu-salesperson-modal__close {
+    min-inline-size: var(--control-height);
+    min-block-size: var(--control-height);
+    border: 0;
+    background: transparent;
+    color: var(--color-text);
+    font-size: var(--font-size-heading);
+    cursor: pointer;
+}
+
+.qatu-salesperson-modal__body {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-6) var(--space-6);
+}
+
+.qatu-salesperson-modal__field,
+.qatu-salesperson-modal [data-company-fields] {
+    display: grid;
+    gap: var(--space-1);
+}
+
+.qatu-salesperson-modal [data-company-fields] {
+    gap: var(--space-3);
+}
+
+.qatu-salesperson-modal [data-company-fields][hidden] {
+    display: none;
+}
+
+.qatu-salesperson-modal__field label {
+    font-size: var(--font-size-subheading);
+}
+
+.qatu-salesperson-modal__field input,
+.qatu-salesperson-modal__field select {
+    inline-size: 100%;
+    min-block-size: var(--control-height);
+    padding: var(--space-1) var(--space-3);
+    border: var(--border-width) solid var(--color-text);
+    border-radius: var(--radius-control);
+    background: var(--color-background);
+    color: var(--color-text);
+}
+
+.qatu-salesperson-modal__error {
+    margin: 0;
+    color: var(--color-link);
+    font-weight: var(--font-weight-semibold);
+    text-align: center;
+}
+
+.qatu-salesperson-modal__actions {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-block-start: var(--space-2);
+}
+
+@media (max-width: 639px) {
+    .qatu-salesperson-requests__header {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .qatu-salesperson-requests__header .qatu-salesperson-requests__button {
+        inline-size: 100%;
+    }
+
+    .qatu-salesperson-requests__table th,
+    .qatu-salesperson-requests__table td {
+        padding: var(--space-2);
+        font-size: var(--font-size-small);
+    }
+
+    .qatu-salesperson-modal__actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+}

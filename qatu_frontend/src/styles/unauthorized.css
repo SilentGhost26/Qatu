@@ -1,0 +1,14 @@
+.qatu-unauthorized {
+    max-width: var(--content-max-width);
+    margin-inline: auto;
+    padding: var(--space-12) var(--page-padding);
+    text-align: center;
+}
+
+.qatu-unauthorized h1 {
+    font-size: var(--font-size-title);
+}
+
+.qatu-unauthorized p {
+    color: var(--color-text-muted);
+}

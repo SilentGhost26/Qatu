@@ -1,0 +1,124 @@
+:root {
+    --color-background: #ffffff;
+    --color-surface: #fff8f1;
+    --color-surface-bold: #fee7cc;
+    --color-primary: #f2c6a0;
+    --color-primary-hover: #e8b68b;
+    --color-text: #292929;
+    --color-text-muted: #685c52;
+    --color-on-primary: var(--color-text);
+    --color-border: #e8ddd3;
+    --color-link: #8a4b24;
+    --color-focus: #8a4b24;
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-12: 48px;
+
+    --radius-small: 3px;
+    --radius-medium: 4px;
+    --radius-large: 6px;
+    --radius-control: var(--radius-medium);
+    --radius-card: var(--radius-large);
+    --border-width: 1px;
+    --shadow-small: 0 2px 4px rgb(41 41 41 / 8%);
+
+    --font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --font-size-small: 0.75rem;
+    --font-size-body: 0.875rem;
+    --font-size-label: 0.8125rem;
+    --font-size-subheading: 1.125rem;
+    --font-size-title: clamp(1.5rem, 3vw, 2rem);
+    --font-size-brand: 1.25rem;
+    --font-size-icon: 1.25rem;
+    --font-size-heading: 1.5rem;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --control-height: 40px;
+    --control-padding-block: var(--space-2);
+    --control-padding-inline: var(--space-4);
+    --line-height-body: 1.6;
+    --content-max-width: 1200px;
+    --page-padding: var(--space-5);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-family: var(--font-family);
+}
+
+body {
+    margin: 0;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-family);
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+@media (min-width: 640px) {
+    :root {
+        --page-padding: var(--space-6);
+    }
+}
+
+@media (min-width: 1024px) {
+    :root {
+        --page-padding: var(--space-12);
+    }
+}
+
+/* Shared action sizing, including links that behave as buttons. */
+:where(.cart-button, .qatu-content__category, .qatu-content__more-button, .qatu-cart__button) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--control-height);
+    padding: var(--control-padding-block) var(--control-padding-inline);
+    border: var(--border-width) solid var(--color-primary-hover);
+    border-radius: var(--radius-control);
+    font-family: var(--font-family);
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+:is(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+/* Bordered controls use their own edge instead of a second outer rectangle.
+   Plain links retain the keyboard outline defined above. */
+:is(input, select, textarea):focus,
+:is(button, .cart-icon, .user-link, .qatu-cart__button):focus-visible {
+    outline: none;
+    border-color: var(--color-focus);
+    box-shadow: 0 0 0 1px var(--color-focus);
+}
+
+:is(button, input, select, textarea):disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

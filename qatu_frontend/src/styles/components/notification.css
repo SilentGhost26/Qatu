@@ -1,0 +1,43 @@
+.qatu-notification[hidden] {
+    display: none;
+}
+
+.qatu-notification {
+    position: fixed;
+    z-index: 1000;
+    inset-block-start: var(--space-4);
+    inset-inline: var(--space-4);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    inline-size: fit-content;
+    max-inline-size: min(560px, calc(100% - 32px));
+    margin-inline: auto;
+    padding: var(--space-3) var(--space-4);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-background);
+    box-shadow: var(--shadow-small);
+}
+
+.qatu-notification p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.qatu-notification__dismiss {
+    border: 0;
+    border-radius: var(--radius-control);
+    background: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+    flex-shrink: 0;
+    min-inline-size: var(--control-height);
+    min-block-size: var(--control-height);
+    font-size: var(--font-size-heading);
+}
+
+.qatu-notification__dismiss:hover {
+    color: var(--color-link);
+}

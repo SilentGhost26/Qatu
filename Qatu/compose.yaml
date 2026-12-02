@@ -1,0 +1,70 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "${POSTGRES_PORT}:5432"
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - back-end
+    
+  qatu-backend:
+    container_name: qatu-backend
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_PORT: ${POSTGRES_PORT}
+      POSTGRES_HOST: ${POSTGRES_HOST}
+
+      ASPNETCORE_URLS: ${ASPNETCORE_URLS}
+      ASPNETCORE_HTTPS_PORT: ${ASPNETCORE_HTTPS_PORT}
+      ASPNETCORE_Kestrel__Certificates__Default__Path: ${ASPNETCORE_Kestrel__Certificates__Default__Path}
+      ASPNETCORE_Kestrel__Certificates__Default__Password: ${ASPNETCORE_Kestrel__Certificates__Default__Password}
+
+      Frontend__Origin: ${Frontend__Origin}
+      Firebase__ProjectId: ${Firebase__ProjectId}
+      GOOGLE_APPLICATION_CREDENTIALS: ${GOOGLE_APPLICATION_CREDENTIALS}
+      
+      CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME}
+      CLOUDINARY_API_KEY: ${CLOUDINARY_API_KEY}
+      CLOUDINARY_API_SECRET: ${CLOUDINARY_API_SECRET}
+      CLOUDINARY_FOLDER: ${CLOUDINARY_FOLDER}
+
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT}
+      SMTP_USERNAME: ${SMTP_USERNAME}
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
+      SMTP_FROM_NOTIFICATION_EMAIL: ${SMTP_FROM_NOTIFICATION_EMAIL}
+      SMTP_FROM_NOTIFICATION_NAME: ${SMTP_FROM_NOTIFICATION_NAME}
+    ports:
+        - "${BACKEND_HTTP_PORT}:8080"
+        - "${BACKEND_HTTPS_PORT}:8443"
+    volumes:
+      - ${ASPNETCORE_Kestrel__Certificates_HOST_PATH}:${ASPNETCORE_Kestrel__Certificates__Default__Path}:ro
+      - ${GOOGLE_APPLICATION_CREDENTIALS_HOST_PATH}:${GOOGLE_APPLICATION_CREDENTIALS}:ro
+    networks:
+      - back-end
+
+volumes:
+  postgres_data:
+
+networks:
+  back-end:
+    driver: bridge

@@ -1,0 +1,324 @@
+
+body.admin-page .site-header {
+    box-shadow: none;
+    border-block-end: 0;
+}
+
+body.admin-page .search-form,
+body.admin-page .navbar,
+body.admin-page .cart-icon,
+body.admin-page .cart-button {
+    display: none !important;
+}
+
+body.admin-page .site-header .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.qatu-admin {
+    inline-size: 100%;
+    max-inline-size: none;
+    margin: 0;
+    padding: 0;
+}
+
+.qatu-admin__bar {
+    background: var(--color-surface);
+    border-block-end: var(--border-width) solid var(--color-border);
+    box-shadow: var(--shadow-small);
+}
+
+.qatu-admin > :not(.qatu-admin__bar) {
+    inline-size: min(100%, var(--content-max-width));
+    margin-inline: auto;
+    padding-inline: var(--page-padding);
+}
+
+.admin-nav {
+    display: none;
+}
+
+body.admin-page .admin-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+    padding-block: var(--space-2);
+    border-block-start: var(--border-width) solid var(--color-border);
+}
+
+.admin-nav a {
+    color: var(--color-text);
+    font-size: var(--font-size-body);
+    text-decoration: underline;
+}
+
+.qatu-admin__section {
+    padding-block: var(--space-6);
+    scroll-margin-block-start: var(--space-4);
+}
+
+.qatu-admin__section + .qatu-admin__section {
+    border-block-start: var(--border-width) solid var(--color-border);
+}
+
+.qatu-admin__section h1,
+.qatu-admin__section h2 {
+    margin: 0 0 var(--space-4);
+    font-size: var(--font-size-heading);
+    font-weight: var(--font-weight-bold);
+}
+
+.qatu-admin__table-wrap {
+    overflow-x: auto;
+}
+
+.qatu-admin__table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.qatu-admin__table th,
+.qatu-admin__table td {
+    padding: var(--space-2) var(--space-3);
+}
+
+.qatu-admin__table th {
+    font-size: var(--font-size-subheading);
+    font-weight: var(--font-weight-medium);
+}
+
+.qatu-admin__table td {
+    font-size: var(--font-size-body);
+    overflow-wrap: anywhere;
+}
+
+.qatu-admin__actions,
+.qatu-admin__state {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.qatu-admin__actions {
+    justify-content: center;
+}
+
+.qatu-admin__icon {
+    min-inline-size: var(--control-height);
+    min-block-size: var(--control-height);
+    border: 0;
+    border-radius: var(--radius-control);
+    background: transparent;
+    color: var(--color-text);
+    font-size: var(--font-size-subheading);
+    cursor: pointer;
+}
+
+.qatu-admin__action,
+.qatu-admin__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--control-height);
+    padding: var(--space-1) var(--space-4);
+    border: var(--border-width) solid var(--color-primary-hover);
+    border-radius: var(--radius-control);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+}
+
+.qatu-admin__action-icon {
+    display: none;
+}
+
+.qatu-admin__dot {
+    inline-size: 14px;
+    block-size: 14px;
+    border-radius: 50%;
+    background: var(--color-text);
+}
+
+.qatu-admin__more {
+    display: flex;
+    min-inline-size: 160px;
+    margin: var(--space-4) auto 0;
+}
+
+.qatu-admin__empty,
+.qatu-admin__status {
+    margin: var(--space-6) 0;
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+.qatu-admin__error {
+    margin: var(--space-6) 0;
+    padding: var(--space-4);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    text-align: center;
+}
+
+.qatu-admin [hidden] {
+    display: none;
+}
+
+.qatu-modal {
+    inline-size: min(100% - var(--space-8), 560px);
+    max-block-size: calc(100dvh - var(--space-8));
+    padding: 0;
+    border: var(--border-width) solid var(--color-text);
+    border-radius: var(--radius-card);
+    background: var(--color-background);
+    color: var(--color-text);
+    overflow: auto;
+}
+
+.qatu-modal::backdrop {
+    background: rgb(41 41 41 / 55%);
+}
+
+.qatu-modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-2) var(--space-4);
+    border-block-end: var(--border-width) solid var(--color-border);
+}
+
+.qatu-modal__header h2 {
+    margin: 0;
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-bold);
+}
+
+.qatu-modal__close {
+    min-inline-size: var(--control-height);
+    min-block-size: var(--control-height);
+    border: 0;
+    background: transparent;
+    color: var(--color-text);
+    font-size: var(--font-size-heading);
+    cursor: pointer;
+}
+
+.qatu-modal__body {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-6) var(--space-6);
+}
+
+.qatu-modal__field {
+    display: grid;
+    gap: var(--space-1);
+}
+
+.qatu-modal__field label {
+    font-size: var(--font-size-subheading);
+}
+
+.qatu-modal__field input,
+.qatu-modal__field select {
+    inline-size: 100%;
+    min-block-size: var(--control-height);
+    padding: var(--space-1) var(--space-3);
+    border: var(--border-width) solid var(--color-text);
+    border-radius: var(--radius-control);
+    background: var(--color-background);
+    color: var(--color-text);
+}
+
+.qatu-modal__field input[readonly] {
+    border-color: var(--color-border);
+    color: var(--color-text-muted);
+}
+
+.qatu-modal__actions {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-4);
+    margin-block-start: var(--space-2);
+}
+
+.qatu-modal__actions .qatu-admin__action {
+    min-inline-size: 110px;
+}
+
+.qatu-modal .qatu-admin__action-text {
+    display: inline;
+}
+
+.qatu-modal__confirm {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-3);
+    padding: var(--space-8) var(--space-6);
+    text-align: center;
+}
+
+.qatu-modal__confirm p {
+    margin: 0;
+}
+
+.qatu-modal__warning {
+    font-size: 3.5rem;
+    line-height: 1;
+}
+
+.qatu-modal__error {
+    color: var(--color-link);
+    font-weight: var(--font-weight-semibold);
+}
+
+.qatu-admin__state-block {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-4);
+    padding: var(--space-6) 0;
+    text-align: center;
+}
+
+.qatu-admin__state-block p {
+    margin: 0;
+    max-inline-size: 48ch;
+}
+
+.qatu-admin__state-icon {
+    inline-size: 64px;
+    block-size: 64px;
+}
+
+@media (max-width: 639px) {
+    .qatu-admin__col-type,
+    .qatu-admin__action-text {
+        display: none;
+    }
+
+    .qatu-admin__table th {
+        font-size: var(--font-size-body);
+    }
+
+    .qatu-admin__table td {
+        padding: var(--space-2);
+        font-size: var(--font-size-small);
+    }
+
+    .qatu-admin__action-icon {
+        display: inline;
+    }
+
+    .qatu-admin__action {
+        min-inline-size: var(--control-height);
+        padding-inline: var(--space-2);
+    }
+
+    .qatu-admin__actions {
+        gap: var(--space-1);
+    }
+}

@@ -1,0 +1,261 @@
+.qatu-product {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.qatu-product [hidden] {
+  display: none;
+}
+
+.qatu-product-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.qatu-product-back {
+  display: inline-block;
+  padding: 8px 20px;
+  margin-bottom: 16px;
+  background: var(--color-text);
+  color: #ffffff;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+.qatu-product-back:hover {
+  background: var(--color-text-muted);
+}
+
+.qatu-product-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.qatu-product-frame {
+  flex: 0 1 320px;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--color-text);
+  background: #ffffff;
+}
+
+.qatu-product-media {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 8px;
+}
+
+.qatu-product-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.qatu-product-arrow {
+  width: 28px;
+  border: 0;
+  background: #dddddd;
+  color: #666666;
+  cursor: pointer;
+}
+
+.qatu-product-arrow:hover:not(:disabled) {
+  background: var(--color-primary);
+}
+
+.qatu-product-buy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-text);
+}
+
+.qatu-product-name {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.qatu-product-price {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.qatu-product-stock,
+.qatu-product-total {
+  margin: 0;
+  font-size: 13px;
+}
+
+.qatu-product-stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-2);
+  border-radius: 20px;
+  background-color: var(--color-surface-bold, var(--color-border));
+}
+
+.qatu-product-stepper button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.qatu-product-stepper button:disabled {
+  cursor: not-allowed;
+}
+
+.qatu-product-stepper input {
+  inline-size: 50px;
+  min-block-size: 20px;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--color-surface-bold, var(--color-border));
+  color: var(--color-text);
+  font: inherit;
+  text-align: center;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.qatu-product-stepper input::-webkit-inner-spin-button,
+.qatu-product-stepper input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.qatu-product-add {
+  align-self: stretch;
+  padding: 10px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--color-text);
+  color: #ffffff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.qatu-product-add:hover:not(:disabled) {
+  background: var(--color-text-muted);
+}
+
+.qatu-product-add:disabled {
+  background: #888888;
+  cursor: not-allowed;
+}
+
+.qatu-product-description {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-text);
+}
+
+.qatu-product-description p {
+  max-width: 70ch;
+  margin: 0 0 12px;
+  line-height: 1.6;
+}
+
+.qatu-product-description h2 {
+  margin: 0 0 12px;
+  font-size: 2rem;
+}
+
+.qatu-product-seller {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.qatu-product-seller p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.qatu-product-seller-name {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.qatu-product-avatar {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #dddddd;
+  overflow: hidden;
+}
+
+.qatu-product-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.qatu-product-error {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 64px 0;
+  text-align: center;
+}
+
+.qatu-product-error-icon {
+  width: 64px;
+}
+
+.qatu-product-error h1,
+.qatu-product-error p {
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .qatu-product-layout {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "media buy"
+      "media seller"
+      "description description";
+    column-gap: 32px;
+  }
+
+  .qatu-product-media {
+    grid-area: media;
+  }
+
+  .qatu-product-buy {
+    grid-area: buy;
+    align-self: start;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .qatu-product-seller {
+    grid-area: seller;
+    align-self: start;
+  }
+
+  .qatu-product-description {
+    grid-area: description;
+    border-top: 1px solid var(--color-text);
+    padding-top: 16px;
+  }
+}
